@@ -1,6 +1,6 @@
 # Welcome to the dcpo_gender_roles wiki!
 
-We're going to estimate cross-national time series of public opinion toward gender roles using the [`DCPO`](https://github.com/fsolt/DCPO) package.  
+We're going to estimate cross-national time series of public opinion toward egalitarian gender roles using the [`DCPO`](https://github.com/fsolt/DCPO) package.  
 
 ## data-raw
 Our first step is to identify the raw survey data.
@@ -15,7 +15,7 @@ The format we _need_ is exemplified by the file [`surveys_gm.csv`](https://githu
 
 1. `variable` is the actual variable name in the dataset, all in lowercase.  Sometimes the codebook and the dataset don't really match.  We need the variable name in the dataset.
 
-1. `values` indicates the order of the _meaningful_ responses to the survey question.  That is, it excludes all categories of "don't know", "no answer", and suchlike.  Some would lump these nonresponses into an intermediate category, but not us; we're just going to ignore them.  They should be ordered consistently, from low answers to high answers, and expressed as an R vector (basically, just wrap `c()` around either a comma-separated list of all values, like `c(2, 3, 1)` or give the first and last of a continuous series of values separated by a colon, like `c(4:1)`).
+1. `values` indicates the order of the _meaningful_ responses to the survey question.  That is, it excludes all categories of "don't know", "no answer", and suchlike.  Some would lump these nonresponses into an intermediate category, but not us; we're just going to ignore them.  They should be ordered consistently, from least egalitarian answers to most egalitarian answers, and expressed as an R vector (basically, just wrap `c()` around either a comma-separated list of all values, like `c(2, 3, 1)` or give the first and last of a continuous series of values separated by a colon, like `c(4:1)`).
 
 I created a stub file with just the four column names, and saved it as [`data-raw/surveys_gr.csv`](https://github.com/fsolt/dcpo_gender_roles/blob/master/data-raw/surveys_gr.csv).
 
