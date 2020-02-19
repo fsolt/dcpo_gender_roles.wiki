@@ -1,6 +1,6 @@
 # Welcome to the dcpo_gender_roles wiki!
 
-We're going to estimate cross-national time series of public opinion toward egalitarian gender roles using the [`DCPO`](https://github.com/fsolt/DCPO) package.  
+This is a project to estimate cross-national time series of public opinion toward egalitarian gender roles using the [`DCPO`](https://github.com/fsolt/DCPO) package.  
 
 ## data-raw
 Our first step is to identify the raw survey data.
