@@ -1,0 +1,18 @@
+# Welcome to the dcpo_gender_roles wiki!
+
+We're going to estimate cross-national time series of public opinion toward gender roles using the [`DCPO`](https://github.com/fsolt/DCPO) package.  
+
+## data-raw
+Our first step is to identify the raw survey data.
+
+The [data-raw](https://github.com/fsolt/dcpo_gender_roles/tree/master/data-raw) directory of the repo has two versions of a spreadsheet named `gender_role_items`, one is a [`.csv`](https://github.com/fsolt/dcpo_gender_roles/blob/master/data-raw/gender_role_items.csv) and the other [`.xlsx`](https://github.com/fsolt/dcpo_gender_roles/blob/master/data-raw/gender_role_items.xlsx).  The `.csv` is good because it is lightweight and easy to view here on GitHub, but the `.xlsx` has a couple of additional sheets that you will find useful.  `gender_role_items` was collected for me by [Dongkyu Kim](https://webapps.utrgv.edu/aa/dm/index.cfm?action=profile&user=dongkyu.kim) when he was my RA a loooong time ago (2013!), so the format is not what I ended up using for `DCPO`. (Its age also means that there's also likely to be new surveys it doesn't include, but nevertheless it's a great start.)
+
+The format we need is exemplified by the file `surveys_gm.csv`.  That is, we need a `.csv` with four columns: `survey`, `item`, `variable`, and `values`.
+
+1. `survey` should name the survey, using the codes used by `DCPO`.  Those codes can be found here, in the [`surveys_data.csv` file of the DCPOtools package](https://github.com/fsolt/DCPOtools/blob/master/data/surveys_data.csv).  I *think* the codes are intuitive, but maybe I'm wrong.  Ask if you are uncertain.
+
+1. `item` is a code indicating the survey question.  Many questions are repeated in different surveys, so we want to be sure we apply the same code to the same question each time it is asked.  None of the codes exist at the moment; we will need to come up with them.  Given that questions frequently contain the same (or similar) stems but differing numbers of response categories, `item`s should end with a digit indicating the number of response categories.  If there are two similar, but definitely distinct, questions with the same number of response categories, add a unique letter to distinguish them, like `marry4a` and `marry4b` in `surveys_gm.csv`.
+
+1. `variable` is the actual variable name in the dataset, all in lowercase.  Sometimes the codebook and the dataset don't really match.  We need the variable name in the dataset.
+
+1. `values` indicates the order of the _meaningful_ responses to the survey question.  That is, it excludes all categories of "don't know", "no answer", and suchlike.  Some would lump these nonresponses into an intermediate category, but not us; we're just going to ignore them.  They should be ordered consistently, from low answers to high answers, and expressed as an R vector (basically, just wrap `c()` around either a comma-separated list of all values, like `c(2, 3, 1)` or give the first and last of a continuous series of values separated by a colon, like `c(4:1)`).
