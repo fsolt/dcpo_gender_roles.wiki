@@ -15,7 +15,7 @@ The format we _need_ is exemplified by the file [`surveys_gm.csv`](https://githu
 
 1. `variable` is the actual variable name in the dataset, all in lowercase.  Sometimes the codebook and the dataset don't really match.  We need the variable name in the dataset.  `gender_role_items` has a `Variable` column that should be right, but we need to double-check.
 
-1. `values` indicates the order of the _meaningful_ responses to the survey question.  That is, it excludes all categories of "don't know", "no answer", and suchlike.  Some would lump these nonresponses into an intermediate category, but not us; we're going to ignore them.  They should be ordered consistently, from the least egalitarian answer to the most egalitarian answer, and expressed as an R vector (basically, just wrap `c()` around either a comma-separated list of all values, like `c(2, 3, 1)` or give the first and last of a continuous series of values separated by a colon, like `c(4:1)`).
+1. `values` indicates the order of the _meaningful_ responses to the survey question.  That is, it excludes all categories of "don't know", "no answer", and suchlike.  Some would lump these nonresponses into an intermediate category, but not us; we're going to ignore them.  The meaningful responses should be ordered consistently, from the least egalitarian answer to the most egalitarian answer, and expressed as an R vector (basically, just wrap `c()` around either a comma-separated list of all values, like `c(2, 3, 1)` or give the first and last of a continuous series of values separated by a colon, like `c(4:1)`).
 
 I created a stub file with just the four column names, and saved it as [`data-raw/surveys_egr.csv`](https://github.com/fsolt/dcpo_gender_roles/blob/master/data-raw/surveys_egr.csv).
 
